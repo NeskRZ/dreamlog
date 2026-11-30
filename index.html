@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18"><title>DREAMLOG — лаборатория сновидений</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--panel2:#151f33;--line:#26344d;--text:#edf2ff;--muted:#91a0bb;--accent:#9b8cff;--cyan:#69d6d1;--gold:#e7c77b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#29305b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}.brand{display:flex;gap:13px;align-items:center}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#9b8cff,#5ac9ca);display:grid;place-items:center;color:#0b1020;font-size:23px;font-weight:800;box-shadow:0 8px 30px #7769cf44}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;text-transform:uppercase}.brand h1{font-size:20px;letter-spacing:2px;margin:0}.sub{color:var(--muted);font-size:12px}.status{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--cyan);font-size:12px}
+.hero{margin:25px 0 22px}.hero h2{font-size:clamp(28px,5vw,43px);line-height:1.12;letter-spacing:-1.5px;margin:8px 0}.hero p{color:var(--muted);max-width:650px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{background:linear-gradient(145deg,#141f33,#0f1727);border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0}.metric small{color:var(--muted)}.metric strong{display:block;font-size:28px;margin-top:5px}.metric .unit{font-size:12px;color:var(--muted);font-weight:400}
+.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:15px;margin-top:16px}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.section-title h3{margin:0;font-size:16px}.tag{font-size:11px;color:var(--cyan);border:1px solid #31545a;padding:4px 8px;border-radius:20px}
+.entry{padding:13px 0;border-top:1px solid var(--line)}.entry:first-of-type{border-top:0}.entry b{display:block}.entry small{color:var(--muted)}.entry p{margin:6px 0 0;color:#c5cee0}.empty{color:var(--muted);padding:22px 0}
+.goal{padding:11px 0;border-top:1px solid var(--line);display:flex;gap:10px}.goal:first-of-type{border:0}.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:8px;flex:none}.goal span{font-size:13px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:#0b1322;color:var(--text);border-radius:10px;padding:11px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:90px;resize:vertical}.btn{border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(100deg,#9b8cff,#65d0cf);color:#0a1020;font-weight:750;cursor:pointer}.btn.secondary{background:#202c43;color:var(--text);border:1px solid var(--line)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.foot{color:var(--muted);font-size:11px;margin-top:18px}.bar{height:7px;background:#253149;border-radius:9px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--cyan))}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.wrap{padding:20px 14px 45px}.top{align-items:flex-start}.status{font-size:10px}.card{padding:15px}}
+@media(max-width:420px){form{grid-template-columns:1fr}.field.full{grid-column:auto}.brand h1{font-size:17px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">✧</div><div><div class="eyebrow">личная лаборатория</div><h1>DREAMLOG</h1><div class="sub">Исследование осознанных сновидений</div></div></div><div class="status">● СИСТЕМА АКТИВНА</div></header>
+<section class="hero"><div class="eyebrow">наблюдай · запоминай · управляй</div><h2>Граница между сном<br>и реальностью — тоньше.</h2><p>Твой журнал экспериментов со снами. Фиксируй воспоминания, отслеживай техники и постепенно развивай осознанность.</p></section>
+<section class="grid">
+<div class="card metric"><small>Записей в журнале</small><strong id="count">1</strong></div>
+<div class="card metric"><small>Осознанных снов</small><strong id="lucid">0</strong></div>
+<div class="card metric"><small>Средняя яркость</small><strong id="vivid">—</strong><span class="unit">из 10</span></div>
+<div class="card metric"><small>Старт проекта</small><strong style="font-size:18px">01.12.2026</strong><span class="unit">01:31</span></div>
+</section>
+<div class="layout">
+<section class="card"><div class="section-title"><h3>Журнал сновидений</h3><span class="tag">ХРОНОЛОГИЯ</span></div><div id="entries"></div></section>
+<section class="card"><div class="section-title"><h3>Ключевые цели</h3><span class="tag">ПЛАН</span></div>
+<div class="goal"><i class="dot"></i><span>Осознавать себя во сне и сохранять ясное мышление.</span></div>
+<div class="goal"><i class="dot"></i><span>Контролировать движения, речь и решения.</span></div>
+<div class="goal"><i class="dot"></i><span>Управлять окружением, персонажами и сюжетом.</span></div>
+<div class="goal"><i class="dot"></i><span>Развивать ощущение длительного непрерывного сна без ущерба отдыху.</span></div>
+<div class="goal"><i class="dot"></i><span>Подробно запоминать сновидения после пробуждения.</span></div>
+<div class="section-title" style="margin-top:22px"><h3>Текущий фокус</h3></div><p style="color:var(--muted);font-size:13px;margin:0">Этап 1 — улучшение воспоминания снов. Дневник сразу после пробуждения, затем MILD и осмысленные проверки реальности.</p><div class="bar"><i style="width:12%"></i></div><small style="color:var(--muted)">Начальный этап</small>
+</section></div>
+<section class="card" style="margin-top:15px"><div class="section-title"><h3>Добавить запись</h3><span class="tag">НОВЫЙ ЭКСПЕРИМЕНТ</span></div>
+<form id="form">
+<div class="field"><label for="date">Дата</label><input id="date" type="date" required></div>
+<div class="field"><label for="tech">Техника</label><select id="tech"><option>Без техники</option><option>MILD</option><option>WBTB + MILD</option><option>WILD</option><option>Проверки реальности</option><option>Другое</option></select></div>
+<div class="field"><label for="lucidSelect">Осознанность</label><select id="lucidSelect"><option value="no">Не осознавал сон</option><option value="yes">Осознал, что сплю</option><option value="partial">Частичная осознанность</option></select></div>
+<div class="field"><label for="vividInput">Яркость воспоминания (1–10)</label><input id="vividInput" type="number" min="1" max="10" placeholder="Например, 7"></div>
+<div class="field full"><label for="memory">Что приснилось / что удалось</label><textarea id="memory" placeholder="Запиши всё, что помнишь: события, образы, диалоги, ощущения..."></textarea></div>
+<div class="field full"><label for="notes">Контроль, эмоции и заметки</label><textarea id="notes" placeholder="Получилось ли управлять собой или сном?"></textarea></div>
+</form><div class="actions"><button class="btn" id="save">Сохранить запись</button><button class="btn secondary" id="export">Экспортировать журнал</button><label class="btn secondary" for="importFile" style="cursor:pointer">Импортировать</label><input id="importFile" type="file" accept="application/json" hidden></div>
+<div class="foot">Записи хранятся локально в этом браузере на этом устройстве. Не очищай данные сайта, если не сделал экспорт. Сам сайт публичный, но личные записи в репозиторий не отправляются.</div>
+</section>
+<div class="foot">DREAMLOG · Версия 1.0 · Данные остаются на устройстве</div>
+</main>
+<script>
+const KEY='dreamlog.entries.v1';
+const seed={id:'start',date:'2026-12-01',tech:'Старт проекта',lucid:'no',vivid:null,memory:'Начало тренировок осознанных сновидений.',notes:'Зафиксирован старт: вторник, 1 декабря 2026 года, 01:31.'};
+let entries=JSON.parse(localStorage.getItem(KEY)||'null');
+if(!entries){entries=[seed];localStorage.setItem(KEY,JSON.stringify(entries))}
+const $=id=>document.getElementById(id);
+function render(){ $('count').textContent=entries.length; $('lucid').textContent=entries.filter(e=>e.lucid==='yes').length;let vs=entries.map(e=>Number(e.vivid)).filter(n=>n>0);$('vivid').textContent=vs.length?(vs.reduce((a,b)=>a+b,0)/vs.length).toFixed(1):'—';$('entries').innerHTML=entries.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>'<article class="entry"><b>'+esc(e.date)+' · '+esc(e.tech)+'</b><small>'+ (e.lucid==='yes'?'Осознанный сон':e.lucid==='partial'?'Частичная осознанность':'Без осознания')+(e.vivid?' · Яркость '+esc(e.vivid)+'/10':'')+'</small><p>'+esc(e.memory||'Без описания')+'</p>'+(e.notes?'<small>'+esc(e.notes)+'</small>':'')+'</article>').join('')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('date').value=new Date().toISOString().slice(0,10);
+$('save').onclick=()=>{const memory=$('memory').value.trim();const vivid=$('vividInput').value;if(!memory&&!$('notes').value.trim()){alert('Добавь хотя бы описание или заметку.');return}if(vivid&&(Number(vivid)<1||Number(vivid)>10)){alert('Яркость должна быть от 1 до 10.');return}entries.push({id:String(Date.now()),date:$('date').value,tech:$('tech').value,lucid:$('lucidSelect').value,vivid:vivid?Number(vivid):null,memory,notes:$('notes').value.trim()});localStorage.setItem(KEY,JSON.stringify(entries));$('memory').value='';$('notes').value='';$('vividInput').value='';render()};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(entries,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dreamlog-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data))throw Error();entries=data;localStorage.setItem(KEY,JSON.stringify(entries));render()}catch{alert('Не удалось прочитать файл журнала.')}e.target.value=''};
+render();
+</script></body></html>
